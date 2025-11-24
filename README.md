@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campaign Performance Dashboard
 
-## Getting Started
+A modern, production-ready Next.js dashboard for tracking cross-channel campaign KPIs and performance metrics. Built with server-side rendering for optimal performance and SEO.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 16 (App Router) + TypeScript
+- **UI Components**: Shadcn UI (Radix UI + Tailwind CSS)
+- **Data Grid**: AG Grid React
+- **HTTP Client**: Axios with custom interceptors
+- **Notifications**: Sonner (Toast notifications)
+- **Styling**: Tailwind CSS v4 with custom animations
+- **Icons**: Lucide React
+
+## 📋 Features
+
+- **Server-Side Rendering**: All pages are server-rendered for optimal performance
+- **Campaign Dashboard**: Overview of campaign performance metrics
+- **Campaign List**: Browse and filter campaigns
+- **Campaign Details**: Detailed view with insights and analytics
+- **Error Handling**: Global error handling with toast notifications
+- **Responsive Design**: Mobile-first, fully responsive layout
+- **Type-Safe API**: Auto-generated TypeScript types from OpenAPI schema
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 20+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000) to view the dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Development
+npm run dev          # Start development server with hot reload
 
-## Learn More
+# Production
+npm run build        # Create optimized production build
+npm run start        # Start production server
 
-To learn more about Next.js, take a look at the following resources:
+# Code Quality
+npm run lint         # Run ESLint for code quality checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+campain-dashboard/
+├── app/                      # Next.js App Router pages
+│   ├── (dashboard)/         # Dashboard layout group
+│   │   ├── campaigns/       # Campaign pages
+│   │   │   └── [id]/       # Dynamic campaign detail page
+│   │   ├── dashboard/       # Main dashboard page
+│   │   └── layout.tsx       # Dashboard layout with sidebar
+│   ├── layout.tsx           # Root layout
+│   ├── globals.css          # Global styles
+│   └── page.tsx             # Home page (redirects to dashboard)
+├── components/              # React components
+│   ├── campaigns/          # Campaign-specific components
+│   ├── layout/             # Layout components (Sidebar, etc.)
+│   ├── providers/          # Context providers
+│   └── ui/                 # Reusable UI components (Shadcn)
+├── hooks/                   # Custom React hooks
+├── lib/                     # Utility functions
+├── services/               # API services and generated types
+│   ├── generated/          # Auto-generated from OpenAPI
+│   └── api-client.ts       # Axios instance configuration
+├── types/                   # TypeScript type definitions
+└── public/                  # Static assets
+```
 
-## Deploy on Vercel
+## 🔌 API Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The dashboard connects to the Mixo backend API:
+- **Base URL**: `https://mixo-fe-backend-task.vercel.app`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎨 UI Components
+
+This project uses [Shadcn UI](https://ui.shadcn.com/), a collection of re-usable components built with Radix UI and Tailwind CSS. Components are located in `components/ui/` and can be customized as needed.
+
+## 🌐 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub/GitLab
+2. Import the project in [Vercel](https://vercel.com)
+3. Configure environment variables (if needed):
+   - `NEXT_PUBLIC_API_BASE` - API base URL (optional)
+4. Deploy! Vercel will automatically detect Next.js and use the correct build settings
+
+### Manual Deployment
+
+```bash
+# Build the application
+npm run build
+
+# Start the production server
+npm run start
+```
+
+The application will be available on port 3000 by default.
+
+## 🧪 Development Guidelines
+
+### Adding New Pages
+
+Pages are automatically routed based on the file structure in the `app/` directory. Server components are used by default for optimal performance.
+
+### Adding New Components
+
+UI components should be added to `components/ui/` following the Shadcn UI pattern. Use the Shadcn CLI to add new components:
+
+```bash
+npx shadcn@latest add [component-name]
+```
+
+### Error Handling
+
+API errors are automatically caught by the Axios interceptor and can be displayed using the toast notification system via the `ErrorToast` component.
+
+## 📄 License
+
+This project is private and proprietary.
+
+## 🤝 Contributing
+
+This is a private project. For questions or issues, please contact the development team.
